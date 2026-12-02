@@ -44,10 +44,7 @@ var THEME_TOKEN_NAMES = [
   "lineHeight.body",
   "radius.medium",
   "density.scale",
-  "editor.contentWidth",
-  "color.codeBlockBackground",
-  "color.codeBlockText",
-  "editor.codeBlockHighlight"
+  "editor.contentWidth"
 ];
 var MARKETPLACE_REGISTRY_VERSION = "1";
 var definePlugin = (plugin) => plugin;
@@ -160,18 +157,13 @@ var COLOR_THEME_TOKENS = new Set([
   "color.accentForeground",
   "color.success",
   "color.warning",
-  "color.danger",
-  "color.codeBlockBackground",
-  "color.codeBlockText"
+  "color.danger"
 ]);
 var FONT_THEME_TOKENS = new Set(["font.body", "font.mono"]);
 var LENGTH_THEME_TOKENS = new Set(["font.size", "radius.medium", "editor.contentWidth"]);
 var validateThemeToken = (key, value) => {
   if (COLOR_THEME_TOKENS.has(key) && !/^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(value)) {
     throw new Error(`Theme color token ${key} must use #RRGGBB or #RRGGBBAA.`);
-  }
-  if (key === "editor.codeBlockHighlight" && value !== "light" && value !== "dark") {
-    throw new Error("Theme editor.codeBlockHighlight must be light or dark.");
   }
   if (FONT_THEME_TOKENS.has(key) && (!/^[a-z0-9 ,_'"-]+$/i.test(value) || value.length > 200)) {
     throw new Error(`Theme font token ${key} contains unsupported characters.`);
